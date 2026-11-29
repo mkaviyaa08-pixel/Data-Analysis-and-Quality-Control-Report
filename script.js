@@ -1,5 +1,5 @@
 ```javascript
-// Electronic Component Testing Data
+// SIMULATED ELECTRONIC TEST DATA
 
 const samples = [
 [1,5.0,1.2,32,"Pass"],
@@ -19,59 +19,101 @@ const samples = [
 [15,5.4,1.8,56,"Fail"]
 ];
 
-// Display Table
+// DISPLAY TABLE
 
 const tbody = document.getElementById("tableData");
 
 samples.forEach(s => {
+
     tbody.innerHTML += `
     <tr>
-        <td>${s[0]}</td>
-        <td>${s[1]}</td>
-        <td>${s[2]}</td>
-        <td>${s[3]}</td>
-        <td class="${s[4].toLowerCase()}">${s[4]}</td>
+        <td>#${String(s[0]).padStart(3,"0")}</td>
+        <td>${s[1]} V</td>
+        <td>${s[2]} A</td>
+        <td>${s[3]} °C</td>
+        <td class="${s[4].toLowerCase()}">
+            ${s[4] === "Pass" ? "● PASS" : "● FAIL"}
+        </td>
     </tr>`;
+
 });
 
-// Pass and Fail Chart
+// CHART DEFAULTS
 
-new Chart(document.getElementById("pieChart"), {
+Chart.defaults.color = "#b8bad1";
+Chart.defaults.font.family = "Poppins";
+
+// QUALITY DISTRIBUTION
+
+new Chart(document.getElementById("qualityChart"), {
     type: "doughnut",
+
     data: {
         labels: ["Passed", "Failed"],
+
         datasets: [{
-            data: [92, 8],
-            backgroundColor: ["#36c98f", "#f15b70"],
-            borderWidth: 0
+            data: [92,8],
+
+            backgroundColor: [
+                "#36d6b0",
+                "#ff6392"
+            ],
+
+            borderWidth: 0,
+            hoverOffset: 12
         }]
     },
+
     options: {
         responsive: true,
-        maintainAspectRatio: true
+        cutout: "72%",
+
+        plugins: {
+            legend: {
+                position: "bottom"
+            }
+        }
     }
 });
 
-// Quality Performance Chart
+// PERFORMANCE ANALYSIS
 
-new Chart(document.getElementById("barChart"), {
+new Chart(document.getElementById("performanceChart"), {
     type: "bar",
+
     data: {
-        labels: ["Voltage", "Current", "Temperature", "Overall"],
+        labels: [
+            "Voltage",
+            "Current",
+            "Temperature",
+            "Overall"
+        ],
+
         datasets: [{
             label: "Quality Score (%)",
-            data: [96, 94, 88, 92],
+
+            data: [96,94,88,92],
+
             backgroundColor: [
-                "#7952d5",
-                "#28a9cf",
-                "#f6a43a",
-                "#32bb89"
+                "#a879ff",
+                "#42c9ed",
+                "#ffb45e",
+                "#48dfb2"
             ],
+
             borderRadius: 8
         }]
     },
+
     options: {
         responsive: true,
+
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+
         scales: {
             y: {
                 beginAtZero: true,
@@ -81,50 +123,75 @@ new Chart(document.getElementById("barChart"), {
     }
 });
 
-// Temperature Trend Chart
+// TEMPERATURE TREND
 
-new Chart(document.getElementById("lineChart"), {
+new Chart(document.getElementById("temperatureChart"), {
     type: "line",
+
     data: {
         labels: samples.map(s => "S" + s[0]),
+
         datasets: [{
-            label: "Temperature (°C)",
+            label: "Temperature °C",
+
             data: samples.map(s => s[3]),
-            borderColor: "#9252cf",
-            backgroundColor: "#e5d5ff",
+
+            borderColor: "#bd83ff",
+            backgroundColor: "#bd83ff25",
+
             fill: true,
             tension: 0.4,
-            pointRadius: 5
+
+            pointBackgroundColor: "#f5a4ff",
+            pointRadius: 4
         }]
     },
+
     options: {
-        responsive: true
+        responsive: true,
+
+        plugins: {
+            legend: {
+                position: "bottom"
+            }
+        }
     }
 });
 
-// Defect Distribution Chart
+// DEFECT CLASSIFICATION
 
 new Chart(document.getElementById("defectChart"), {
-    type: "pie",
+    type: "polarArea",
+
     data: {
         labels: [
             "High Temperature",
             "Voltage Variation",
             "Current Variation"
         ],
+
         datasets: [{
-            data: [4, 2, 2],
+            data: [4,2,2],
+
             backgroundColor: [
-                "#f15b70",
-                "#f6a43a",
-                "#7952d5"
+                "#ff6392",
+                "#a879ff",
+                "#42c9ed"
             ],
-            borderWidth: 2,
-            borderColor: "#ffffff"
+
+            borderWidth: 1,
+            borderColor: "#171b32"
         }]
     },
+
     options: {
-        responsive: true
+        responsive: true,
+
+        plugins: {
+            legend: {
+                position: "bottom"
+            }
+        }
     }
 });
 
