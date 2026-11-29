@@ -1,0 +1,227 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 3 | Quality Control Analytics</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <span class="tag">QUALITY CONTROL • WEEK 03</span>
+        <h1>Data Analysis & Quality<br>Control Reporting</h1>
+        <p>Electronics and Communication Engineering</p>
+        <p class="subtitle">Testing | Analysis | Reliability | Improvement</p>
+    </div>
+</header>
+
+<nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#data">Test Data</a>
+    <a href="#analysis">Analysis</a>
+    <a href="#trends">Trends</a>
+    <a href="#recommendations">Recommendations</a>
+</nav>
+
+<main class="container">
+
+<section id="dashboard">
+    <div class="section-heading">
+        <span>01 / OVERVIEW</span>
+        <h2>Quality Performance Dashboard</h2>
+        <p>Overall electronic component testing performance.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card purple">
+            <div class="icon">📊</div>
+            <p>Total Components</p>
+            <h2>100</h2>
+            <small>Simulated test records</small>
+        </div>
+
+        <div class="card blue">
+            <div class="icon">✓</div>
+            <p>Passed Components</p>
+            <h2>92</h2>
+            <small>92% passing rate</small>
+        </div>
+
+        <div class="card pink">
+            <div class="icon">⚠</div>
+            <p>Failed Components</p>
+            <h2>08</h2>
+            <small>8% failure rate</small>
+        </div>
+
+        <div class="card orange">
+            <div class="icon">🎯</div>
+            <p>Quality Rate</p>
+            <h2>92%</h2>
+            <small>Overall performance</small>
+        </div>
+    </div>
+</section>
+
+<section id="data">
+    <div class="section-heading">
+        <span>02 / TEST RECORDS</span>
+        <h2>Electronic Component Test Data</h2>
+        <p>Sample testing results of electronic hardware components.</p>
+    </div>
+
+    <div class="panel">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sample</th>
+                        <th>Voltage (V)</th>
+                        <th>Current (A)</th>
+                        <th>Temperature (°C)</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="tableData"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section id="analysis">
+    <div class="section-heading">
+        <span>03 / DATA ANALYSIS</span>
+        <h2>Statistical Analysis</h2>
+        <p>Visual representation of quality testing results.</p>
+    </div>
+
+    <div class="chart-grid">
+        <div class="panel chart-panel">
+            <h3>Pass vs Fail Analysis</h3>
+            <canvas id="pieChart"></canvas>
+        </div>
+
+        <div class="panel chart-panel">
+            <h3>Quality Performance</h3>
+            <canvas id="barChart"></canvas>
+        </div>
+    </div>
+</section>
+
+<section id="trends">
+    <div class="section-heading">
+        <span>04 / TREND IDENTIFICATION</span>
+        <h2>Performance Trends</h2>
+        <p>Understanding temperature variations and defect distribution.</p>
+    </div>
+
+    <div class="chart-grid">
+        <div class="panel chart-panel">
+            <h3>Temperature Monitoring</h3>
+            <canvas id="lineChart"></canvas>
+        </div>
+
+        <div class="panel chart-panel">
+            <h3>Defect Distribution</h3>
+            <canvas id="defectChart"></canvas>
+        </div>
+    </div>
+
+    <div class="insight">
+        <h3>🔍 Key Observation</h3>
+        <p>
+        The simulated results indicate that most electronic components
+        passed the quality tests. Some components showed higher
+        temperature and abnormal electrical readings. These variations
+        require additional inspection and monitoring.
+        </p>
+    </div>
+</section>
+
+<section id="recommendations">
+    <div class="section-heading">
+        <span>05 / IMPROVEMENT</span>
+        <h2>Quality Improvement Recommendations</h2>
+        <p>Actions to improve electronic product reliability.</p>
+    </div>
+
+    <div class="recommendation-grid">
+
+        <div class="recommendation">
+            <span>01</span>
+            <h3>Regular Testing</h3>
+            <p>Perform periodic voltage and current testing.</p>
+        </div>
+
+        <div class="recommendation">
+            <span>02</span>
+            <h3>Temperature Monitoring</h3>
+            <p>Monitor component temperature during operation.</p>
+        </div>
+
+        <div class="recommendation">
+            <span>03</span>
+            <h3>Defect Identification</h3>
+            <p>Identify and separate defective components.</p>
+        </div>
+
+        <div class="recommendation">
+            <span>04</span>
+            <h3>Equipment Calibration</h3>
+            <p>Calibrate testing equipment regularly.</p>
+        </div>
+
+        <div class="recommendation">
+            <span>05</span>
+            <h3>Quality Inspection</h3>
+            <p>Conduct regular quality inspections.</p>
+        </div>
+
+        <div class="recommendation">
+            <span>06</span>
+            <h3>Record Maintenance</h3>
+            <p>Maintain accurate testing records and reports.</p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <div class="section-heading">
+        <span>06 / FINAL REPORT</span>
+        <h2>Conclusion</h2>
+    </div>
+
+    <div class="panel conclusion">
+        <h3>Building Better Electronic Product Quality</h3>
+        <p>
+        This report analyzes simulated electronic component testing
+        data using statistical methods and graphical representations.
+        The results show a 92% pass rate and an 8% failure rate.
+        Data analysis helps identify quality variations, unusual
+        readings, and potential defects. Regular testing, equipment
+        calibration, and preventive maintenance are recommended
+        to improve product reliability and performance.
+        </p>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <h2>QUALITY CONTROL ANALYTICS</h2>
+    <p>WEEK 03 | DATA ANALYSIS & REPORTING</p>
+    <p>Electronics and Communication Engineering</p>
+    <p class="footer-bottom">Quality • Accuracy • Reliability</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+```
